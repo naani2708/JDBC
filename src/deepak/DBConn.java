@@ -1,0 +1,20 @@
+package deepak;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Scanner;
+
+@SuppressWarnings("unused")
+public class DBConn {
+ static Connection con;
+ static Connection getConn() {
+    try {
+      Class.forName("com.mysql.cj.jdbc.Driver");
+       con = DriverManager.getConnection("jdbc:mysql://localhost:3307/JDBC","root", "");
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    return con;
+  }
+}
+
